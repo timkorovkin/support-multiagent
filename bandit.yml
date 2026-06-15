@@ -1,0 +1,16 @@
+# Конфигурация Bandit — статический анализ безопасности Python-кода
+# Документация: https://bandit.readthedocs.io
+
+targets:
+  - orchestrator
+
+exclude_dirs:
+  - orchestrator/.venv
+  - tests
+
+# Игнорируемые правила с обоснованием:
+# B104 — binding на 0.0.0.0 допустимо внутри Docker-контейнера
+# B101 — assert используется только в тестах (тесты исключены выше)
+skips:
+  - B104
+  - B101
