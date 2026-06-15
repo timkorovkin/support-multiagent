@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+*.egg-info/
+
+# Go
+go-gateway/gateway
+go-gateway/*.exe
+
+# Env
+.env
+
+# Docker
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
