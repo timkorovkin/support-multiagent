@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  orchestrator:
+    build: ./orchestrator
+    container_name: orchestrator
+    ports:
+      - "8000:8000"
+    environment:
+      - USE_LLM=${USE_LLM:-false}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  gateway:
+    build: ./go-gateway
+    container_name: gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - ORCHESTRATOR_URL=http://orchestrator:8000
+      - PORT=8080
+    depends_on:
+      orchestrator:
+        condition: service_healthy
+    restart: unless-stopped
